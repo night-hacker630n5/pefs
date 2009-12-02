@@ -28,6 +28,8 @@
 
 #include <sys/queue.h>
 
+#define PEFS_KEYCHAIN_DBFILE		".pefs"
+
 #define PEFS_KEYCHAIN_USE		0x0001
 #define PEFS_KEYCHAIN_IGNORE_MISSING	0x0002
 
@@ -40,9 +42,9 @@ struct pefs_keychain
 TAILQ_HEAD(pefs_keychain_head, pefs_keychain);
 
 int	pefs_keychain_get(struct pefs_keychain_head *kch,
-    const char *filesystem, int flags, struct pefs_xkey *xk);
+	    const char *filesystem, int flags, struct pefs_xkey *xk);
 int	pefs_keychain_set(const char *filesystem, struct pefs_xkey *xk,
-    struct pefs_xkey *xknext);
-int	pefs_keychain_del(const char *filesystem, struct pefs_xkey *xk);
+	    struct pefs_xkey *xknext);
+int	pefs_keychain_del(const char *filesystem, int flags,
+		struct pefs_xkey *xk);
 void	pefs_keychain_free(struct pefs_keychain_head *kch);
-
