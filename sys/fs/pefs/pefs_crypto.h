@@ -26,8 +26,12 @@
  * $FreeBSD$
  */
 
+struct pefs_alg;
 struct pefs_ctx;
+struct pefs_session;
 
+typedef void	algop_init_t(struct pefs_alg *alg);
+typedef void	algop_session_t(struct pefs_session *ses);
 typedef void	algop_keysetup_t(struct pefs_ctx *ctx, const uint8_t *key,
 	    uint32_t keybits);
 typedef void	algop_crypt_t(const struct pefs_ctx *ctx, const uint8_t *in,
@@ -35,6 +39,9 @@ typedef void	algop_crypt_t(const struct pefs_ctx *ctx, const uint8_t *in,
 
 struct pefs_alg {
 	int			pa_id;
+	algop_init_t		*pa_init;
+	algop_session_t		*pa_enter;
+	algop_session_t		*pa_leave;
 	algop_keysetup_t	*pa_keysetup;
 	algop_crypt_t		*pa_encrypt;
 	algop_crypt_t		*pa_decrypt;
